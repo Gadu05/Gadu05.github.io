@@ -1,0 +1,19 @@
+{
+    "title": "To-Do / Kanban (Full Stack)",
+    "status": "Explorando",
+    "summary": "Sistema de tarefas com login e status, integrando frontend React com backend via API REST.",
+    "stack": ["React", "API REST", "PostgreSQL"],
+    "features": [
+      "CRUD de tarefas e status",
+      "Consumo de API (fetch/axios)",
+      "Componentização e organização de pastas"
+    ],
+    "links": {
+      "repo": "https://github.com/Gadu05",
+      "docs": "",
+      "demo": ""
+    },
+    "images": [
+      "../assets/img/projects/kanban-1.webp"
+    ]
+}

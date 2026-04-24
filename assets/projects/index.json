@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "rbac-api",
+    "featured": true,
+    "order": 1
+  },
+  {
+    "slug": "kanban",
+    "order": 2
+  },
+  {
+    "slug": "catalog-api",
+    "order": 3
+  }
+]

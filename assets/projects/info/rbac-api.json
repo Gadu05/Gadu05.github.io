@@ -1,0 +1,19 @@
+{
+  "title": "API de Usuários & Permissões (RBAC) — REST v1",
+  "status": "Em desenvolvimento",
+  "summary": "API focada em arquitetura em camadas...",
+  "stack": ["Spring Boot", "PostgreSQL", "JWT", "Docker"],
+  "features": [
+    "Arquitetura em camadas",
+    "Validação de dados",
+    "Swagger/OpenAPI"
+  ],
+  "links": {
+    "repo": "https://github.com/Gadu05",
+    "demo": "",
+    "docs": ""
+  },
+  "images": [
+    "/assets/img/projects/rbac-api/1.webp"
+  ]
+}

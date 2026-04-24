@@ -5,15 +5,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description"
-    content="Portfólio de Gabriel Eduardo — Desenvolvimento de Software com foco em APIs REST, arquitetura backend e boas práticas." />
-  <title>Gabriel Eduardo | Portfólio</title>
+    content="Portfólio de Gabriel Santos — Desenvolvimento de Software com foco em APIs REST, arquitetura backend e boas práticas." />
+  <title>Gabriel Santos | Portfólio</title>
 
-  <meta property="og:title" content="Gabriel Eduardo | Portfólio" />
+  <meta property="og:title" content="Gabriel Santos | Portfólio" />
   <meta property="og:description" content="Projetos com foco em APIs REST, arquitetura backend, SQL e boas práticas." />
   <meta property="og:type" content="website" />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 
 <body>
@@ -21,7 +22,7 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Navegação principal">
-      <a class="brand" href="#">Gabriel Eduardo</a>
+      <a class="brand" href="#" style="padding-left: 1rem;">Gabriel Santos</a>
 
       <div class="nav__right">
 
@@ -35,10 +36,10 @@
           <span class="btn__label">Menu</span>
         </button>
         <ul id="menu" class="nav__menu">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#sobre"><i class="bi bi-person" aria-hidden="true"></i> Sobre</a></li>
+          <li><a href="#skills"><i class="bi bi-cpu" aria-hidden="true"></i> Skills</a></li>
+          <li><a href="#projetos"><i class="bi bi-folder2-open" aria-hidden="true"></i> Projetos</a></li>
+          <li><a href="#contato"><i class="bi bi-envelope" aria-hidden="true"></i> Contato</a></li>
         </ul>
 
 
@@ -51,7 +52,7 @@
       <div class="container hero__grid">
 
         <div class="hero__photo">
-          <img src="assets/img/gabriel-santos.webp" alt="Foto de Gabriel Eduardo, desenvolvedor de software"
+          <img src="assets/img/gabriel-santos.webp" alt="Foto de Gabriel Santos, desenvolvedor de software"
             loading="lazy" />
         </div>
 
@@ -64,14 +65,19 @@
           </p>
 
           <div class="hero__cta">
-            <a class="btn btn--primary" href="#projetos">Ver projetos</a>
-            <a class="btn btn--ghost" href="#contato">Falar comigo</a>
+            <a class="btn btn--primary" href="#projetos">
+              <i class="bi bi-folder2-open" aria-hidden="true"></i>Ver projetos</a>
+            <a class="btn btn--ghost" href="#contato">
+              <i class="bi bi-send" aria-hidden="true"></i>Falar comigo</a>
           </div>
 
           <ul class="hero__links" aria-label="Links rápidos">
-            <li><a href="https://github.com/Gadu05" target="_blank" rel="noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a href="mailto:SEUEMAIL@exemplo.com">E-mail</a></li>
+            <li><a href="https://github.com/Gadu05" target="_blank" rel="noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i> GitHub</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+            <li><a href="mailto:SEUEMAIL@exemplo.com">
+              <i class="bi bi-envelope-at" aria-hidden="true"></i> E-mail</a></li>
           </ul>
         </div>
 
@@ -83,10 +89,14 @@
           </p>
 
           <div class="badges" aria-label="Destaques">
-            <span class="badge">REST</span>
-            <span class="badge">Arquitetura</span>
-            <span class="badge">SQL</span>
-            <span class="badge">Segurança</span>
+            <span class="badge">
+              <i class="bi bi-diagram-3" aria-hidden="true"></i> REST</span>
+            <span class="badge">
+              <i class="bi bi-layers" aria-hidden="true"></i> Arquitetura</span>
+            <span class="badge">
+              <i class="bi bi-database" aria-hidden="true"></i> SQL</span>
+            <span class="badge">
+              <i class="bi bi-shield-check" aria-hidden="true"></i> Segurança</span>
           </div>
         </div>
 
@@ -98,7 +108,7 @@
       <div class="container">
         <h2>Sobre</h2>
         <p>
-          Sou o Gabriel Eduardo e desenvolvo soluções com ênfase em <strong>engenharia de software</strong>:
+          Sou o Gabriel Santos e desenvolvo soluções com ênfase em <strong>engenharia de software</strong>:
           separação de responsabilidades, validação, tratamento de erros, documentação e testes.
           Meu objetivo é atuar como Desenvolvedor Júnior, com base técnica sólida em backend.
         </p>
@@ -113,29 +123,29 @@
           <article class="panel">
             <h3>Backend</h3>
             <ul>
-              <li>Spring Boot ou Node.js (Express)</li>
-              <li>JWT, validação, middleware/filters</li>
-              <li>Swagger / OpenAPI</li>
-              <li>Arquitetura em camadas (Controller/Service/Repository)</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Spring Boot ou Node.js (Express)</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> JWT, validação, middleware/filters</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Swagger / OpenAPI</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Arquitetura em camadas (Controller/Service/Repository)</li>
             </ul>
           </article>
 
           <article class="panel">
             <h3>Dados & Infra</h3>
             <ul>
-              <li>PostgreSQL (modelagem e queries)</li>
-              <li>Docker e docker-compose</li>
-              <li>Migrações (Flyway/Liquibase ou equivalente)</li>
-              <li>Logs e observabilidade básica</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> PostgreSQL (modelagem e queries)</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Docker e docker-compose</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Migrações (Flyway/Liquibase ou equivalente)</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Logs e observabilidade básica</li>
             </ul>
           </article>
 
           <article class="panel">
             <h3>Frontend (apoio)</h3>
             <ul>
-              <li>React (consumo de API)</li>
-              <li>Componentização e estado</li>
-              <li>Acessibilidade e responsividade</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> React (consumo de API)</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Componentização e estado</li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Acessibilidade e responsividade</li>
             </ul>
           </article>
         </div>
@@ -148,10 +158,14 @@
           <h2>Projetos</h2>
 
           <div class="filters" aria-label="Filtros de projetos">
-            <button class="chip is-active" type="button" data-filter="todos">Todos</button>
-            <button class="chip" type="button" data-filter="concluido">Concluído</button>
-            <button class="chip" type="button" data-filter="desenvolvimento">Em desenvolvimento</button>
-            <button class="chip" type="button" data-filter="explorando">Explorando</button>
+            <button class="chip is-active" type="button" data-filter="todos">
+              <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Todos</button>
+            <button class="chip" type="button" data-filter="concluido">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i> Concluído</button>
+            <button class="chip" type="button" data-filter="desenvolvimento">
+              <i class="bi bi-tools" aria-hidden="true"></i> Em desenvolvimento</button>
+            <button class="chip" type="button" data-filter="explorando">
+              <i class="bi bi-compass" aria-hidden="true"></i> Explorando</button>
           </div>
         </div>
 
@@ -167,9 +181,12 @@
         </p>
 
         <div class="contact">
-          <a class="btn btn--primary" href="mailto:SEUEMAIL@exemplo.com">Enviar e-mail</a>
-          <a class="btn btn--ghost" href="https://github.com/Gadu05" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn--primary" href="mailto:SEUEMAIL@exemplo.com">
+            <i class="bi bi-envelope-at" aria-hidden="true"></i> Enviar e-mail</a>
+          <a class="btn btn--ghost" href="https://github.com/Gadu05" target="_blank" rel="noreferrer">
+            <i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+            <i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
         </div>
       </div>
     </section>
@@ -177,7 +194,7 @@
 
   <footer class="footer">
     <div class="container footer__grid">
-      <p>© <span id="year"></span> Gabriel Eduardo. Publicado via GitHub Pages.</p>
+      <p>© <span id="year"></span> Gabriel Santos. Publicado via GitHub Pages.</p>
       <p class="muted">Acessível • Responsivo • Conteúdo versionado</p>
     </div>
   </footer>

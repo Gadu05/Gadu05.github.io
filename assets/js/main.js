@@ -1,53 +1,5 @@
 "use strict";
 
-/**
- * Dados dos projetos (você vai só trocar os links quando criar os repositórios).
- * status: "concluido" | "desenvolvimento" | "explorando"
- */
-/*const PROJECTS = [
-    {
-        title: "API de Usuários & Permissões (RBAC) — REST v1",
-        status: "desenvolvimento",
-        description:
-            "API com foco em arquitetura em camadas, autenticação JWT, versionamento (/api/v1), validação, tratamento global de erros e documentação OpenAPI.",
-        tags: ["REST", "JWT", "PostgreSQL", "Docker", "OpenAPI", "Arquitetura"],
-        repoUrl: "https://github.com/Gadu05",
-        liveUrl: "",
-        highlights: [
-            "Controllers/Services/Repositories bem definidos",
-            "Tratamento global de erros (HTTP consistente)",
-            "Swagger/OpenAPI + README com decisões arquiteturais",
-        ],
-    },
-    {
-        title: "To-Do / Kanban (Full Stack)",
-        status: "explorando",
-        description:
-            "Aplicação de tarefas com login e status (pendente/em andamento/concluído), integrando frontend React com backend via API REST.",
-        tags: ["React", "REST", "State", "PostgreSQL", "Full Stack"],
-        repoUrl: "https://github.com/Gadu05",
-        liveUrl: "",
-        highlights: [
-            "Integração front↔back e consumo de API (fetch/axios)",
-            "Componentização e organização de pastas",
-            "UI minimalista e responsiva",
-        ],
-    },
-    {
-        title: "API de Catálogo (DTOs, filtros e paginação)",
-        status: "explorando",
-        description:
-            "API enxuta, mas com maturidade técnica: DTOs, paginação (page/size), ordenação e filtros por query params, além de logs básicos.",
-        tags: ["DTO", "Paginação", "Filtros", "Logs", "REST"],
-        repoUrl: "https://github.com/Gadu05",
-        liveUrl: "",
-        highlights: [
-            "Contratos de DTO bem definidos",
-            "Paginação e ordenação padronizadas",
-            "README explicando escolhas e trade-offs",
-        ],
-    },
-];*/
 
 function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -59,13 +11,25 @@ function el(tag, className, text) {
 function statusLabel(status) {
     switch (status) {
         case "concluido":
-            return { text: "Concluído", cls: "pill pill--concluido" };
+            return {
+                text: " Concluído",
+                cls: "pill pill--concluido",
+                icon: "bi-check-circle-fill"
+            };
         case "desenvolvimento":
-            return { text: "Em desenvolvimento", cls: "pill pill--desenvolvimento" };
+            return {
+                text: " Em desenvolvimento",
+                cls: "pill pill--desenvolvimento",
+                icon: "bi-tools"
+            };
         case "explorando":
-            return { text: "Explorando", cls: "pill pill--explorando" };
+            return {
+                text: " Explorando",
+                cls: "pill pill--explorando",
+                icon: "bi-compass"
+            };
         default:
-            return { text: "Status", cls: "pill" };
+            return { text: "Status", cls: "pill", icon: "bi-circle" };
     }
 }
 
@@ -88,7 +52,14 @@ function renderProjects(filter = "todos") {
         const h3 = el("h3", "project__title", p.title);
 
         const st = statusLabel(normalizeStatus(p.status));
-        const pill = el("span", st.cls, st.text);
+        
+        const pill = el("span", st.cls);
+        const pillIcon = document.createElement("i");
+        pillIcon.className = `bi ${st.icon}`;
+        pillIcon.setAttribute("aria-hidden", "true");
+        const pillText = document.createTextNode(st.text);
+        pill.appendChild(pillIcon);
+        pill.appendChild(pillText);
 
 
         meta.appendChild(h3);
@@ -111,7 +82,7 @@ function renderProjects(filter = "todos") {
         if (p.links?.docs) links.appendChild(linkButton("Docs", p.links.docs, true));
 
 
-        if (p.slug) links.appendChild(linkButton("Detalhes", `projects/${p.slug}.html`, false));
+        if (p.slug) links.appendChild(linkButton("Detalhes", `/projects/detalhes.html?proj=${p.slug}`, false));
 
         card.appendChild(meta);
         card.appendChild(desc);
@@ -138,11 +109,24 @@ function normalizeStatus(status) {
 }
 
 
+const LINK_ICONS = {
+    "Repositório": "bi-github",
+    "Demo":        "bi-play-circle",
+    "Docs":        "bi-file-text",
+    "Detalhes":    "bi-arrow-right-circle",
+};
+ 
 function linkButton(text, href, external) {
     const a = document.createElement("a");
     a.className = "btn btn--ghost";
     a.href = href;
-    a.textContent = text;
+ 
+    const icon = document.createElement("i");
+    icon.className = `bi ${LINK_ICONS[text] ?? "bi-link-45deg"}`;
+    icon.setAttribute("aria-hidden", "true");
+    a.appendChild(icon);
+    a.appendChild(document.createTextNode(text));
+ 
     if (external) {
         a.target = "_blank";
         a.rel = "noreferrer";
@@ -228,13 +212,38 @@ function updateThemeIcon() {
     icon.className = isLight ? "bi bi-sun" : "bi bi-moon-stars";
 }
 
+async function loadProjects() {
+    const res = await fetch("/assets/projects/index.json");
+    const index = await res.json();
+
+    const results = await Promise.all(
+        index.map(item =>
+            fetch(`/assets/projects/info/${item.slug}.json`)
+                .then(r => r.json())
+                .then(data => ({
+                    slug: item.slug,
+                    ...item,
+                    ...data
+                }))
+        )
+    );
+
+    results.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
+    window.PROJECTS = Object.fromEntries(
+        results.map(p => [p.slug, p])
+    );
+
+    renderProjects("todos");
+}
+
 
 function init() {
     document.getElementById("year").textContent = String(new Date().getFullYear());
     setupFilters();
     setupNavToggle();
     setupThemeToggle();
-    renderProjects("todos");
+    loadProjects();
 }
 
 document.addEventListener("DOMContentLoaded", init);
