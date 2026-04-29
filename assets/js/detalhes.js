@@ -14,13 +14,16 @@ async function loadProject() {
 
     try {
         const res = await fetch(`/assets/projects/info/${slug}.json`);
-        if (!res.ok) throw new Error();
+        if (!res.ok) {
+            window.location.href = "/projects/404.html";
+            return;
+        }
 
         const data = await res.json();
 
         renderProject(data, slug);
     } catch {
-        document.body.innerHTML = "<p>Projeto não encontrado.</p>";
+        window.location.href = "/projects/404.html";
     }
 }
 
