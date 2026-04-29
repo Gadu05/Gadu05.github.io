@@ -1,12 +1,14 @@
 {
   "title": "API de Usuários & Permissões (RBAC) — REST v1",
   "status": "Em desenvolvimento",
-  "summary": "API focada em arquitetura em camadas...",
+  "summary": "API focada em arquitetura em camadas, autenticação JWT, versionamento /api/v1, validação, tratamento global de erros e documentação OpenAPI.",
   "stack": ["Spring Boot", "PostgreSQL", "JWT", "Docker"],
   "features": [
-    "Arquitetura em camadas",
-    "Validação de dados",
-    "Swagger/OpenAPI"
+    "Arquitetura em camadas (controller/service/repository)",
+    "Validação de dados e contratos consistentes",
+    "Tratamento global de erros (HTTP padronizado)",
+    "Versionamento de API (/api/v1)",
+    "Documentação Swagger/OpenAPI"
   ],
   "links": {
     "repo": "https://github.com/Gadu05",
@@ -14,6 +16,12 @@
     "docs": ""
   },
   "images": [
-    "/assets/img/projects/rbac-api/1.webp"
+    "/assets/img/projects/rbac-api/1.webp",
+    "/assets/img/projects/rbac-api/2.webp",
+    "/assets/img/projects/rbac-api/3.webp",
+    "/assets/img/projects/rbac-api/2 copy.webp",
+    "/assets/img/projects/rbac-api/3 copy.webp",
+    "/assets/img/projects/rbac-api/1 copy.webp",
+    "/assets/img/projects/rbac-api/1 copy 2.webp"
   ]
 }

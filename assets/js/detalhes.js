@@ -8,7 +8,7 @@ async function loadProject() {
     const slug = getProjectSlug();
 
     if (!slug) {
-        document.body.innerHTML = "<p>Projeto não especificado.</p>";
+        window.location.href = "/projects/404.html";
         return;
     }
 
@@ -26,6 +26,8 @@ async function loadProject() {
 
 function renderProject(p, slug) {
     document.title = `Projeto | ${p.title}`;
+
+    document.getElementById("header-title").textContent = "Detalhes do Projeto: " + p.title;
 
     document.getElementById("title").textContent = p.title;
     document.getElementById("summary").textContent = p.summary;

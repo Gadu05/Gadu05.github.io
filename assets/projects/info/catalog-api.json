@@ -2,7 +2,7 @@
     "title": "API de Catálogo (DTOs, filtros e paginação)",
     "status": "Explorando",
     "summary":
-      "API enxuta, mas com maturidade técnica: DTOs, paginação, ordenação e filtros por query params, com logs básicos.",
+      "API com: DTOs, paginação, ordenação e filtros por query params, com logs básicos.",
     "stack": ["API REST", "DTO", "Paginação", "Filtros", "Logs"],
     "features": [
       "DTOs bem definidos",

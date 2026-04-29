@@ -33,19 +33,30 @@ function statusLabel(status) {
     }
 }
 
-const PROJECT_LIST = Object.entries(window.PROJECTS ?? {}).map(
+/*const PROJECT_LIST = Object.entries(window.PROJECTS ?? {}).map(
     ([slug, data]) => ({ slug, ...data })
-);
+);*/
 
 function renderProjects(filter = "todos") {
     const grid = document.getElementById("projectsGrid");
     grid.innerHTML = "";
 
+    const PROJECT_LIST = Object.entries(window.PROJECTS ?? {}).map(
+        ([slug, data]) => ({ slug, ...data })
+    );
+    console.log(PROJECT_LIST);
+
     const list = PROJECT_LIST.filter(
         (p) => filter === "todos" || normalizeStatus(p.status) === filter
     );
 
+    console.log(list);
+
     for (const p of list) {
+
+
+        console.log(p);
+
         const card = el("article", "panel project");
 
         const meta = el("div", "project__meta");
@@ -101,6 +112,7 @@ function renderProjects(filter = "todos") {
 }
 
 function normalizeStatus(status) {
+    console.log(status);
     const s = (status ?? "").toLowerCase();
     if (s.includes("concl")) return "concluido";
     if (s.includes("desenv")) return "desenvolvimento";
@@ -213,28 +225,43 @@ function updateThemeIcon() {
 }
 
 async function loadProjects() {
-    const res = await fetch("/assets/projects/index.json");
-    const index = await res.json();
+    try {
+        const res = await fetch("/assets/projects/index.json");
+        if (!res.ok) throw new Error("index.json não encontrado");
 
-    const results = await Promise.all(
-        index.map(item =>
-            fetch(`/assets/projects/info/${item.slug}.json`)
-                .then(r => r.json())
-                .then(data => ({
-                    slug: item.slug,
-                    ...item,
-                    ...data
-                }))
-        )
-    );
+        const index = await res.json();
+        console.log("load funcionando");
 
-    results.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+        const results = await Promise.all(
+            index.map(async (item) => {
+                try {
+                    console.log(item.slug);
+                    const res = await fetch(`/assets/projects/info/${item.slug}.json`); // ← aqui
+                    if (!res.ok) throw new Error();
+                    const data = await res.json();
+                    return { slug: item.slug, ...item, ...data };
+                } catch {
+                    console.warn(`Projeto não carregado: ${item.slug}`);
+                    return null;
+                }
+            })
+        );
 
-    window.PROJECTS = Object.fromEntries(
-        results.map(p => [p.slug, p])
-    );
+        const valid = results
+            .filter(Boolean)
+            .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
-    renderProjects("todos");
+        window.PROJECTS = Object.fromEntries(valid.map(p => [p.slug, p]));
+
+        console.log("Inicio Render");
+        renderProjects("todos");
+        console.log("Fim Render");
+
+    } catch (err) {
+        console.error("Erro ao carregar projetos:", err);
+        const grid = document.getElementById("projectsGrid");
+        if (grid) grid.innerHTML = "<p>Erro ao carregar projetos.</p>";
+    }
 }
 
 
