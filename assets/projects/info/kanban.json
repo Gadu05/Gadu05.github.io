@@ -1,6 +1,6 @@
 {
     "title": "To-Do / Kanban (Full Stack)",
-    "status": "Explorando",
+    "status": "Em desenvolvimento",
     "summary": "Sistema de tarefas com login e status, integrando frontend React com backend via API REST.",
     "stack": ["React", "API REST", "PostgreSQL"],
     "features": [

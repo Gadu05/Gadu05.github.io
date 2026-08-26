@@ -1,6 +1,6 @@
 {
   "title": "API de Usuários & Permissões (RBAC) — REST v1",
-  "status": "Em desenvolvimento",
+  "status": "Concluído",
   "summary": "API focada em arquitetura em camadas, autenticação JWT, versionamento /api/v1, validação, tratamento global de erros e documentação OpenAPI.",
   "stack": ["Spring Boot", "PostgreSQL", "JWT", "Docker"],
   "features": [
