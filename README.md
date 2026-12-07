@@ -1,46 +1,81 @@
 # Gabriel Santos | Portfólio
 
-Este repositório contém o código-fonte do meu portfólio pessoal, hospedado no GitHub Pages. O site apresenta meus projetos e habilidades como desenvolvedor de software, com foco em arquitetura de backend.
+Código-fonte do meu portfólio pessoal, publicado no GitHub Pages: **https://gadu05.github.io**
 
-## Visão Geral
+Sou desenvolvedor backend júnior (Java/Spring), bacharel em Ciência da Computação pelo IFSP, e construo APIs REST com foco em arquitetura, segurança e boas práticas.
 
-Eu desenvolvo APIs REST com forte ênfase em arquitetura, segurança e boas práticas. Meu foco é utilizar tecnologias como Spring Boot e Node.js, combinadas com PostgreSQL para gerenciamento de dados, JWT para segurança, Docker para conteinerização e OpenAPI para documentação clara.
+🇺🇸 [English version](README-EN.md)
 
-## Core Skills
+## Skills
 
-### Backend
-*   Spring Boot or Node.js (Express)
-*   JWT, validação, middleware/filtros
-*   Swagger / OpenAPI para documentação
-*   Arquitetura em Camadas (Controller/Service/Repository)
+- **Backend:** Java, Spring Boot, Spring Security, JWT, Bean Validation, Swagger/OpenAPI, arquitetura em camadas, JUnit e Mockito
+- **Dados & Infra:** PostgreSQL, JPA/Hibernate, modelagem e SQL, Docker e Docker Compose, Flyway/Liquibase, logs
+- **Frontend (apoio):** React, consumo de API, componentização, acessibilidade e responsividade
 
-### Data & Infrastructure
-*   PostgreSQL (modelagem e consultas)
-*   Docker and docker-compose
-*   Registro básico de logs e observabilidade
+## Projetos
 
-### Frontend (Support)
-*   React para consumo de API
-*   Componentização e gerenciamento de estado
-*   Princípios de acessibilidade e responsividade
+| Projeto | Status | Stack |
+|---|---|---|
+| [API de Usuários & Permissões (RBAC)](https://github.com/Gadu05/rbac-api) ⭐ | Concluído | Java 17, Spring Boot 3, Spring Security, PostgreSQL, JWT, Docker |
+| [To-Do / Kanban](https://github.com/Gadu05/kanban) | Em desenvolvimento | React, API REST, PostgreSQL |
+| [Aplicativo de Matemática Inclusiva (TCC)](https://github.com/Gadu05/TCC-Aplicativo-Matematica-Inclusiva) | Concluído | C#, Unity, LiteDB |
 
-## Projetos em Destaque
+O RBAC tem um estudo de caso completo no site (decisões técnicas, endpoints, como rodar e aprendizados).
 
-O portfólio carrega e exibe dinamicamente informações de projetos a partir de arquivos JSON localizados em `assets/projects/info/`.
+## Estrutura
 
-### 1. API de Usuários e Permissões (RBAC)
-*   **Descrição:** Uma API focada em arquitetura em camadas, autenticação JWT, versionamento (`/api/v1`), validação de dados, tratamento global de erros e documentação OpenAPI.
-*   **Stack:** Spring Boot, PostgreSQL, JWT, Docker.
+```
+index.html                 página principal
+404.html                   página de erro (servida pelo GitHub Pages em qualquer URL inexistente)
+projects/detalhes.html     estudo de caso de um projeto (?proj=<slug>)
+assets/css/styles.css      estilos e tokens de tema (claro/escuro)
+assets/js/theme.js         botão de tema e ano do rodapé (todas as páginas)
+assets/js/main.js          menu, cards de projeto e link do currículo
+assets/js/detalhes.js      renderização do estudo de caso
+assets/projects/index.json lista de projetos (ordem e destaque)
+assets/projects/info/      um JSON por projeto
+assets/img/                foto, og:image, favicon e prints dos projetos
+```
 
-### 2. Lista de Tarefas / Kanban (Full Stack)
-*   **Descrição:** Um sistema de gerenciamento de tarefas com login de usuário e acompanhamento de status, integrando um frontend React com um backend REST API.
-*   **Stack:** React, API REST, PostgreSQL.
+## Como adicionar um projeto
 
-### 3. API de Catálogo
-*   **Descrição:** Uma API que demonstra o uso de DTOs, paginação, ordenação e filtragem via parâmetros de consulta, juntamente com registro básico de logs.
-*   **Stack:** API REST, DTO, Paginação, Filtros, Logs.
+1. Crie `assets/projects/info/<slug>.json`.
+2. Inclua o slug em `assets/projects/index.json` (`order` define a ordem; `featured: true` coloca o card em destaque, ocupando a linha inteira).
 
+Campos do JSON (só `title` é obrigatório; as seções do estudo de caso só aparecem se o campo existir):
+
+```jsonc
+{
+  "title": "Nome do projeto",
+  "status": "Concluído | Em desenvolvimento | Explorando",
+  "summary": "Uma ou duas frases.",
+  "stack": ["Java 17", "Spring Boot 3"],
+  "features": ["..."],
+  "context": "Por que o projeto existe.",
+  "decisions": ["Decisão técnica e o motivo."],
+  "endpoints": [{ "method": "GET", "path": "/api/v1/...", "access": "Público", "desc": "..." }],
+  "run": { "commands": ["docker compose up -d"], "notes": ["Requer Java 17."] },
+  "learnings": ["..."],
+  "links": { "repo": "https://github.com/...", "docs": "", "demo": "" },
+  "images": ["/assets/img/projects/<slug>/swagger.webp"]
+}
+```
+
+Imagens usam caminho absoluto (`/assets/...`).
+
+## Currículo
+
+Os botões de currículo ficam ocultos até existir o arquivo `assets/docs/curriculo-gabriel-santos.pdf`. Basta adicioná-lo e fazer o push.
+
+## Rodando localmente
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+Os caminhos são absolutos (`/assets/...`), então sirva a partir da raiz do repositório.
 
 ## Implantação
 
-O site é implantado automaticamente no GitHub Pages a cada push para a branch `main`. O processo de implantação é gerenciado pelo fluxo de trabalho do GitHub Actions definido em `.github/workflows/static.yml`.
+Cada push na branch `main` publica o site pelo GitHub Actions (`.github/workflows/static.yml`). Só vão para o ar `index.html`, `404.html`, `assets/` e `projects/`; qualquer outra pasta nova precisa ser incluída no passo "Build site folder".

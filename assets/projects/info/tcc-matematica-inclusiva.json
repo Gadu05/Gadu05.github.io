@@ -1,0 +1,20 @@
+{
+  "title": "Aplicativo de Matemática Inclusiva (TCC)",
+  "status": "Concluído",
+  "summary": "Trabalho de Conclusão de Curso: aplicativo de apoio ao ensino de matemática com recursos inclusivos voltados para crianças com TEA.",
+  "stack": [
+    "C#",
+    "Unity",
+    "LiteDB"
+  ],
+  "features": [
+    "Atividades de matemática com recursos inclusivos para crianças com TEA",
+    "Persistência de dados local com LiteDB"
+  ],
+  "links": {
+    "repo": "https://github.com/Gadu05/TCC-Aplicativo-Matematica-Inclusiva",
+    "docs": "",
+    "demo": ""
+  },
+  "images": []
+}
