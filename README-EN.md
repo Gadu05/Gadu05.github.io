@@ -1,46 +1,38 @@
-# Gabriel Santos | Portfólio
+# Gabriel Santos | Portfolio
 
-This repository contains the source code for my personal portfolio, hosted via GitHub Pages. The site showcases my projects and skills as a software developer with a focus on backend architecture.
+Source code of my personal portfolio, published on GitHub Pages: **https://gadu05.github.io**
 
-## Overview
+I'm a junior backend developer (Java/Spring) with a B.Sc. in Computer Science from IFSP, building REST APIs with a focus on architecture, security and good practices.
 
-I build REST APIs with a strong emphasis on architecture, security, and best practices. My focus is on leveraging technologies like Spring Boot and Node.js, combined with PostgreSQL for data management, JWT for security, Docker for containerization, and OpenAPI for clear documentation.
+🇧🇷 [Versão em português](README.md)
 
-## Core Skills
+## Skills
 
-### Backend
-*   Spring Boot or Node.js (Express)
-*   JWT, validation, middleware/filters
-*   Swagger / OpenAPI for documentation
-*   Layered Architecture (Controller/Service/Repository)
+- **Backend:** Java, Spring Boot, Spring Security, JWT, Bean Validation, Swagger/OpenAPI, layered architecture, JUnit and Mockito
+- **Data & Infra:** PostgreSQL, JPA/Hibernate, data modeling and SQL, Docker and Docker Compose, Flyway/Liquibase, logging
+- **Frontend (support):** React, API consumption, componentization, accessibility and responsive design
 
-### Data & Infrastructure
-*   PostgreSQL (modeling and queries)
-*   Docker and docker-compose
-*   Basic logging and observability
+## Projects
 
-### Frontend (Support)
-*   React for API consumption
-*   Componentization and state management
-*   Accessibility and responsiveness principles
+| Project | Status | Stack |
+|---|---|---|
+| [Users & Permissions API (RBAC)](https://github.com/Gadu05/rbac-api) ⭐ | Done | Java 17, Spring Boot 3, Spring Security, PostgreSQL, JWT, Docker |
+| [To-Do / Kanban](https://github.com/Gadu05/kanban) | In progress | React, REST API, PostgreSQL |
+| [Inclusive Math App (thesis)](https://github.com/Gadu05/TCC-Aplicativo-Matematica-Inclusiva) | Done | C#, Unity, LiteDB |
 
-## Featured Projects
+The RBAC project has a full case study on the site (technical decisions, endpoints, how to run it and lessons learned).
 
-The portfolio dynamically loads and displays project information from JSON files located in `assets/projects/info/`.
+## Adding a project
 
-### 1. Users & Permissions API (RBAC)
-*   **Description:** An API focused on layered architecture, JWT authentication, versioning (`/api/v1`), data validation, global error handling, and OpenAPI documentation.
-*   **Stack:** Spring Boot, PostgreSQL, JWT, Docker.
+Create `assets/projects/info/<slug>.json` and list the slug in `assets/projects/index.json` (`order` sets the order, `featured: true` highlights the card). The JSON fields are documented in the [Portuguese README](README.md#como-adicionar-um-projeto).
 
-### 2. To-Do / Kanban (Full Stack)
-*   **Description:** A task management system with user login and status tracking, integrating a React frontend with a REST API backend.
-*   **Stack:** React, API REST, PostgreSQL.
+## Running locally
 
-### 3. Catalog API
-*   **Description:** An API demonstrating the use of DTOs, pagination, sorting, and filtering via query parameters, along with basic logging.
-*   **Stack:** API REST, DTO, Pagination, Filters, Logs.
-
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages on every push to the `main` branch. The deployment process is managed by the GitHub Actions workflow defined in `.github/workflows/static.yml`.
+Every push to `main` publishes the site through GitHub Actions (`.github/workflows/static.yml`). Only `index.html`, `404.html`, `assets/` and `projects/` are published; any new folder must be added to the "Build site folder" step.

@@ -33,45 +33,39 @@ function statusLabel(status) {
     }
 }
 
-/*const PROJECT_LIST = Object.entries(window.PROJECTS ?? {}).map(
-    ([slug, data]) => ({ slug, ...data })
-);*/
-
-function renderProjects(filter = "todos") {
+function renderProjects() {
     const grid = document.getElementById("projectsGrid");
     grid.innerHTML = "";
 
-    const PROJECT_LIST = Object.entries(window.PROJECTS ?? {}).map(
-        ([slug, data]) => ({ slug, ...data })
-    );
-    console.log(PROJECT_LIST);
-
-    const list = PROJECT_LIST.filter(
-        (p) => filter === "todos" || normalizeStatus(p.status) === filter
-    );
-
-    console.log(list);
+    const list = Object.entries(window.PROJECTS ?? {})
+        .map(([slug, data]) => ({ slug, ...data }))
+        // projeto em destaque sempre primeiro
+        .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
     for (const p of list) {
+        const card = el("article", p.featured ? "panel project project--featured" : "panel project");
 
-
-        console.log(p);
-
-        const card = el("article", "panel project");
+        if (p.featured) {
+            const flag = el("p", "project__flag");
+            const flagIcon = document.createElement("i");
+            flagIcon.className = "bi bi-star-fill";
+            flagIcon.setAttribute("aria-hidden", "true");
+            flag.appendChild(flagIcon);
+            flag.appendChild(document.createTextNode(" Projeto em destaque"));
+            card.appendChild(flag);
+        }
 
         const meta = el("div", "project__meta");
         const h3 = el("h3", "project__title", p.title);
 
         const st = statusLabel(normalizeStatus(p.status));
-        
+
         const pill = el("span", st.cls);
         const pillIcon = document.createElement("i");
         pillIcon.className = `bi ${st.icon}`;
         pillIcon.setAttribute("aria-hidden", "true");
-        const pillText = document.createTextNode(st.text);
         pill.appendChild(pillIcon);
-        pill.appendChild(pillText);
-
+        pill.appendChild(document.createTextNode(st.text));
 
         meta.appendChild(h3);
         meta.appendChild(pill);
@@ -81,18 +75,13 @@ function renderProjects(filter = "todos") {
         const tags = el("div", "project__tags");
         for (const t of (p.stack ?? [])) tags.appendChild(el("span", "tag", t));
 
-        const ul = el("ul");
-        ul.style.margin = "0";
-        ul.style.paddingLeft = "18px";
-        ul.style.color = "var(--muted)";
+        const ul = el("ul", "project__features");
         for (const h of (p.features ?? [])) ul.appendChild(el("li", "", h));
 
         const links = el("div", "project__links");
         if (p.links?.repo) links.appendChild(linkButton("Repositório", p.links.repo, true));
         if (p.links?.demo) links.appendChild(linkButton("Demo", p.links.demo, true));
         if (p.links?.docs) links.appendChild(linkButton("Docs", p.links.docs, true));
-
-
         if (p.slug) links.appendChild(linkButton("Detalhes", `/projects/detalhes.html?proj=${p.slug}`, false));
 
         card.appendChild(meta);
@@ -105,14 +94,11 @@ function renderProjects(filter = "todos") {
     }
 
     if (list.length === 0) {
-        const empty = el("p", "", "Nenhum projeto encontrado para esse filtro.");
-        empty.style.color = "var(--muted)";
-        grid.appendChild(empty);
+        grid.appendChild(el("p", "muted", "Nenhum projeto encontrado."));
     }
 }
 
 function normalizeStatus(status) {
-    console.log(status);
     const s = (status ?? "").toLowerCase();
     if (s.includes("concl")) return "concluido";
     if (s.includes("desenv")) return "desenvolvimento";
@@ -147,17 +133,6 @@ function linkButton(text, href, external) {
 }
 
 
-
-function setupFilters() {
-    const chips = Array.from(document.querySelectorAll(".chip"));
-    chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-            chips.forEach((c) => c.classList.remove("is-active"));
-            chip.classList.add("is-active");
-            renderProjects(chip.dataset.filter);
-        });
-    });
-}
 
 function setupNavToggle() {
     const toggle = document.querySelector(".nav__toggle");
@@ -196,47 +171,17 @@ function setupNavToggle() {
 }
 
 
-function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-    updateThemeIcon();
-}
-
-function setupThemeToggle() {
-    const btn = document.querySelector(".theme-toggle");
-    if (!btn) return;
-
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") applyTheme(saved);
-    updateThemeIcon();
-
-    btn.addEventListener("click", () => {
-        const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-        applyTheme(current === "light" ? "dark" : "light");
-        updateThemeIcon();
-    });
-}
-
-function updateThemeIcon() {
-    const icon = document.querySelector(".theme-toggle i");
-    if (!icon) return;
-    const isLight = document.documentElement.dataset.theme === "light";
-    icon.className = isLight ? "bi bi-sun" : "bi bi-moon-stars";
-}
-
 async function loadProjects() {
     try {
         const res = await fetch("/assets/projects/index.json");
         if (!res.ok) throw new Error("index.json não encontrado");
 
         const index = await res.json();
-        console.log("load funcionando");
 
         const results = await Promise.all(
             index.map(async (item) => {
                 try {
-                    console.log(item.slug);
-                    const res = await fetch(`/assets/projects/info/${item.slug}.json`); // ← aqui
+                    const res = await fetch(`/assets/projects/info/${item.slug}.json`);
                     if (!res.ok) throw new Error();
                     const data = await res.json();
                     return { slug: item.slug, ...item, ...data };
@@ -253,9 +198,7 @@ async function loadProjects() {
 
         window.PROJECTS = Object.fromEntries(valid.map(p => [p.slug, p]));
 
-        console.log("Inicio Render");
-        renderProjects("todos");
-        console.log("Fim Render");
+        renderProjects();
 
     } catch (err) {
         console.error("Erro ao carregar projetos:", err);
@@ -265,12 +208,22 @@ async function loadProjects() {
 }
 
 
+/* Mostra os botões de currículo só quando o PDF existe no repositório. */
+async function setupResumeLinks() {
+    const links = document.querySelectorAll("[data-resume]");
+    if (!links.length) return;
+    try {
+        const res = await fetch(links[0].getAttribute("href"), { method: "HEAD" });
+        if (res.ok) links.forEach((a) => { a.hidden = false; });
+    } catch {
+        /* sem currículo publicado: os botões continuam ocultos */
+    }
+}
+
 function init() {
-    document.getElementById("year").textContent = String(new Date().getFullYear());
-    setupFilters();
     setupNavToggle();
-    setupThemeToggle();
     loadProjects();
+    setupResumeLinks();
 }
 
 document.addEventListener("DOMContentLoaded", init);

@@ -1,27 +1,94 @@
 {
-  "title": "API de Usuários & Permissões (RBAC) — REST v1",
+  "title": "API de Usuários & Permissões (RBAC)",
   "status": "Concluído",
-  "summary": "API focada em arquitetura em camadas, autenticação JWT, versionamento /api/v1, validação, tratamento global de erros e documentação OpenAPI.",
-  "stack": ["Spring Boot", "PostgreSQL", "JWT", "Docker"],
+  "summary": "API REST de usuários e papéis em Spring Boot 3 e Java 17, com autenticação JWT stateless, versionamento por URL (/api/v1 e /api/v2), validação, erros no padrão Problem Details e documentação OpenAPI.",
+  "stack": [
+    "Java 17",
+    "Spring Boot 3",
+    "Spring Security",
+    "PostgreSQL",
+    "JWT",
+    "Docker"
+  ],
   "features": [
-    "Arquitetura em camadas (controller/service/repository)",
-    "Validação de dados e contratos consistentes",
-    "Tratamento global de erros (HTTP padronizado)",
-    "Versionamento de API (/api/v1)",
-    "Documentação Swagger/OpenAPI"
+    "Cadastro e login com senha em BCrypt e token JWT",
+    "Rotas administrativas restritas ao papel ADMIN",
+    "Versionamento /api/v1 e /api/v2 com contratos próprios",
+    "Listagem paginada e ordenada na v2",
+    "Exclusão lógica de usuários",
+    "Erros padronizados (Problem Details) e Swagger UI"
+  ],
+  "context": "Quase todo sistema precisa de cadastro, login e controle de acesso. Usei esse problema conhecido como base para praticar a estrutura de uma API REST: camadas bem separadas, segurança stateless, contratos versionados, respostas de erro consistentes e documentação navegável.",
+  "decisions": [
+    "Camadas por responsabilidade: api (controllers, DTOs e mappers de cada versão), domain (entidades, repositórios e serviços) e infrastructure (segurança, tratamento de erros e OpenAPI).",
+    "Autenticação stateless: o login devolve um JWT assinado com HMAC256 e válido por 2 horas, validado por um filtro próprio antes do UsernamePasswordAuthenticationFilter. Senhas são guardadas com BCrypt.",
+    "Autorização por papel: a entidade Usuario implementa UserDetails e converte seus papéis (relação muitos-para-muitos) em authorities, e as rotas administrativas exigem ROLE_ADMIN.",
+    "Versionamento por URL: a v2 usa o mesmo serviço, mas tem DTOs e mapper próprios, o que permitiu mudar o contrato (nome completo e papéis na resposta), adicionar paginação e a exclusão sem afetar a v1.",
+    "Exclusão lógica: o DELETE marca o usuário como inativo e um @SQLRestriction(\"ativo = true\") esconde os inativos de todas as consultas.",
+    "Erros no padrão RFC 7807 (ProblemDetail) com @RestControllerAdvice. Falhas de validação voltam como 400 com a lista de campos inválidos."
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "access": "Público",
+      "desc": "Autentica e devolve o token JWT"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/usuarios",
+      "access": "Público",
+      "desc": "Cadastra um usuário"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/usuarios",
+      "access": "ADMIN",
+      "desc": "Lista os usuários"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/usuarios",
+      "access": "Público",
+      "desc": "Cadastra um usuário (contrato v2)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/usuarios",
+      "access": "ADMIN",
+      "desc": "Lista paginada: page, size e sort (padrão: 10 por página, ordenado por nome)"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v2/usuarios/{id}",
+      "access": "ADMIN",
+      "desc": "Desativa o usuário (exclusão lógica)"
+    }
+  ],
+  "run": {
+    "commands": [
+      "git clone https://github.com/Gadu05/rbac-api.git && cd rbac-api",
+      "cp .env.example .env            # preencha usuário, senha, banco e JWT_SECRET",
+      "docker compose up -d            # sobe o PostgreSQL 15",
+      "set -a && . ./.env && set +a    # exporta as variáveis para o Spring",
+      "./mvnw spring-boot:run",
+      "# Swagger UI: http://localhost:8080/swagger-ui.html"
+    ],
+    "notes": [
+      "Requer Java 17 e Docker.",
+      "Ainda não há endpoint para atribuir papéis: para testar as rotas de ADMIN, crie o papel ROLE_ADMIN e vincule-o ao usuário direto no banco (tabelas papel e user_roles)."
+    ]
+  },
+  "learnings": [
+    "Separar DTOs e mappers por versão é o que torna o versionamento barato: a v2 mudou o contrato sem tocar em nada da v1.",
+    "A exclusão lógica com @SQLRestriction é simples, mas vale para todas as consultas, inclusive as administrativas. Listar ou reativar usuários inativos exige outra estratégia.",
+    "Tratar toda regra de negócio como RuntimeException faz a API devolver 400 até para \"não encontrado\" e \"credenciais inválidas\". O próximo passo é ter exceções de domínio mapeadas para 404 e 401.",
+    "Próximos passos: migrações com Flyway no lugar do ddl-auto=update, endpoint para gerenciar papéis e testes de integração dos controllers."
   ],
   "links": {
     "repo": "https://github.com/Gadu05/rbac-api",
     "demo": "",
     "docs": ""
   },
-  "images": [
-    "/assets/img/projects/rbac-api/1.webp",
-    "/assets/img/projects/rbac-api/2.webp",
-    "/assets/img/projects/rbac-api/3.webp",
-    "/assets/img/projects/rbac-api/2 copy.webp",
-    "/assets/img/projects/rbac-api/3 copy.webp",
-    "/assets/img/projects/rbac-api/1 copy.webp",
-    "/assets/img/projects/rbac-api/1 copy 2.webp"
-  ]
+  "images": []
 }
