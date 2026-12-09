@@ -1,6 +1,8 @@
 # Gabriel Santos | Portfolio
 
-Source code of my personal portfolio, published on GitHub Pages: **https://gadu.dev.br**
+Source code of my personal portfolio, published on Cloudflare Pages: **https://gadu.dev.br**
+
+Interactive resume (PT/EN) and downloads: **https://curriculo.gadu.dev.br**
 
 I'm a junior backend developer (Java/Spring) with a B.Sc. in Computer Science from IFSP, building REST APIs with a focus on architecture, security and good practices.
 
@@ -35,4 +37,10 @@ python3 -m http.server 8000
 
 ## Deployment
 
-Every push to `main` publishes the site through GitHub Actions (`.github/workflows/static.yml`). Only `index.html`, `404.html`, `assets/` and `projects/` are published; any new folder must be added to the "Build site folder" step.
+Every push to `main` publishes the site through Cloudflare Pages (project `gadu-portfolio`). The build command copies only what goes live into `_site`:
+
+```bash
+mkdir -p _site && cp -r index.html 404.html assets projects _headers _redirects _site/
+```
+
+Any new site folder must be added to that command.
