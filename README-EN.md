@@ -1,6 +1,6 @@
 # Gabriel Santos | Portfolio
 
-Source code of my personal portfolio, published on GitHub Pages: **https://gadu05.github.io**
+Source code of my personal portfolio, published on GitHub Pages: **https://gadu.dev.br**
 
 I'm a junior backend developer (Java/Spring) with a B.Sc. in Computer Science from IFSP, building REST APIs with a focus on architecture, security and good practices.
 

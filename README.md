@@ -1,6 +1,6 @@
 # Gabriel Santos | Portfólio
 
-Código-fonte do meu portfólio pessoal, publicado no GitHub Pages: **https://gadu05.github.io**
+Código-fonte do meu portfólio pessoal, publicado no GitHub Pages: **https://gadu.dev.br**
 
 Sou desenvolvedor backend júnior (Java/Spring), bacharel em Ciência da Computação pelo IFSP, e construo APIs REST com foco em arquitetura, segurança e boas práticas.
 
