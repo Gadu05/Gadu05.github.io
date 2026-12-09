@@ -1,6 +1,8 @@
 # Gabriel Santos | Portfólio
 
-Código-fonte do meu portfólio pessoal, publicado no GitHub Pages: **https://gadu.dev.br**
+Código-fonte do meu portfólio pessoal, publicado no Cloudflare Pages: **https://gadu.dev.br**
+
+Currículo interativo (PT/EN) e downloads: **https://curriculo.gadu.dev.br**
 
 Sou desenvolvedor backend júnior (Java/Spring), bacharel em Ciência da Computação pelo IFSP, e construo APIs REST com foco em arquitetura, segurança e boas práticas.
 
@@ -26,9 +28,14 @@ O RBAC tem um estudo de caso completo no site (decisões técnicas, endpoints, c
 
 ```
 index.html                 página principal
-404.html                   página de erro (servida pelo GitHub Pages em qualquer URL inexistente)
+404.html                   página de erro (servida pelo Cloudflare Pages em qualquer URL inexistente)
 projects/detalhes.html     estudo de caso de um projeto (?proj=<slug>)
-assets/css/styles.css      estilos e tokens de tema (claro/escuro)
+assets/css/styles.css      estilos e tokens do guia de marca (claro/escuro)
+assets/js/theme-init.js    aplica o tema antes da pintura (externo, sem script inline)
+assets/fonts/              Inter e JetBrains Mono auto-hospedadas (SIL OFL)
+assets/vendor/             Bootstrap Icons auto-hospedado (MIT)
+assets/img/brand/          lírio (logotipo) e lírios decorativos
+_headers / _redirects      cabeçalhos de segurança e redirecionamentos (Cloudflare Pages)
 assets/js/theme.js         botão de tema e ano do rodapé (todas as páginas)
 assets/js/main.js          menu, cards de projeto e link do currículo
 assets/js/detalhes.js      renderização do estudo de caso
@@ -65,7 +72,7 @@ Imagens usam caminho absoluto (`/assets/...`).
 
 ## Currículo
 
-Os botões de currículo ficam ocultos até existir o arquivo `assets/docs/curriculo-gabriel-santos.pdf`. Basta adicioná-lo e fazer o push.
+O currículo fica no repositório `gadu-curriculo`, publicado em https://curriculo.gadu.dev.br. O endereço antigo `assets/docs/curriculo-gabriel-santos.pdf` redireciona para lá via `_redirects`.
 
 ## Rodando localmente
 
@@ -78,4 +85,10 @@ Os caminhos são absolutos (`/assets/...`), então sirva a partir da raiz do rep
 
 ## Implantação
 
-Cada push na branch `main` publica o site pelo GitHub Actions (`.github/workflows/static.yml`). Só vão para o ar `index.html`, `404.html`, `assets/` e `projects/`; qualquer outra pasta nova precisa ser incluída no passo "Build site folder".
+Cada push na branch `main` publica o site pelo Cloudflare Pages (projeto `gadu-portfolio`). O comando de build copia só o que deve ir ao ar para `_site`:
+
+```bash
+mkdir -p _site && cp -r index.html 404.html assets projects _headers _redirects _site/
+```
+
+Qualquer pasta nova do site precisa ser incluída nesse comando. A CSP está em `_headers`: sem fontes, ícones ou scripts de terceiros, exceto o Cloudflare Web Analytics.

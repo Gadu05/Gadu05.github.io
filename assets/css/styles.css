@@ -1,45 +1,62 @@
 /* =========================
-   THEME TOKENS
+   FONTES (auto-hospedadas: CSP font-src 'self')
+========================= */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+/* =========================
+   THEME TOKENS — guia de marca gadu
+   #111827 #1F2937 #EC4899 #BE185D #F9A8D4 #F8FAFC
 ========================= */
 :root {
-    --accent: #f6a4ba;
-    --accent-strong: #ff86a9;
-    --accent-soft: rgba(246, 164, 186, .22);
-    --accent-soft-2: rgba(246, 164, 186, .12);
-    --accent-border: rgba(246, 164, 186, .48);
+    --accent: #ec4899;
+    --accent-strong: #f472b6;
+    --accent-soft: rgba(236, 72, 153, .18);
+    --accent-soft-2: rgba(236, 72, 153, .10);
+    --accent-border: rgba(236, 72, 153, .45);
+
+    /* botão principal preenchido (como no guia) */
+    --btn-bg: #ec4899;
+    --btn-bg-hover: #f472b6;
+    --btn-ink: #111827;
 
     --t-fast: 140ms;
     --t-med: 220ms;
     --ease: cubic-bezier(.2, .8, .2, 1);
 
-    --bg: #120e16;
-    --panel: #17111d;
-    --panel2: #140f1b;
+    --bg: #111827;
+    --panel: #1f2937;
+    --panel2: #172033;
 
-    --text: #f2eef3;
-    --muted: #c3b5bf;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
 
-    --border: rgba(255, 255, 255, .12);
+    --border: rgba(248, 250, 252, .12);
     --shadow: 0 10px 30px rgba(0, 0, 0, .35);
 
     --radius: 16px;
     --max: 1100px;
 
-    /* fundo: um brilho rosa discreto + um ameixa, em vez de rosa chapado */
-    --bg-glow-1: rgba(246, 164, 186, .09);
-    --bg-glow-2: rgba(150, 84, 170, .10);
-    --hero-glow: rgba(246, 164, 186, .13);
-    --grid-dot: rgba(255, 255, 255, .07);
+    --bg-glow-1: rgba(236, 72, 153, .07);
+    --bg-glow-2: rgba(190, 24, 93, .06);
+    --hero-glow: rgba(236, 72, 153, .12);
+    --grid-dot: rgba(248, 250, 252, .06);
+    --lilies-opacity: .5;
 
     --header-h: 72px;
 
-    /* texto em rosa (kickers, destaques): no claro usa um tom mais escuro para contraste */
-    --accent-text: var(--accent);
+    /* texto em rosa: tom claro no escuro, tom profundo no claro (contraste AA) */
+    --accent-text: #f9a8d4;
 
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Noto Sans", Arial, sans-serif;
-    --font-display: "Space Grotesk", var(--font-sans);
+    --font-display: var(--font-sans);
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+    color-scheme: dark;
 }
 
 section[id] {
@@ -47,22 +64,29 @@ section[id] {
 }
 
 :root[data-theme="light"] {
-    --bg: #fbf9fa;
+    color-scheme: light;
+    --bg: #f8fafc;
     --panel: #ffffff;
-    --panel2: #f6f1f4;
+    --panel2: #f1f5f9;
 
-    --text: #1b1020;
-    --muted: #5b4b59;
+    --text: #111827;
+    --muted: #475569;
 
-    --border: rgba(27, 16, 32, .12);
-    --shadow: 0 12px 28px rgba(27, 16, 32, .12);
+    --border: rgba(17, 24, 39, .12);
+    --shadow: 0 12px 28px rgba(17, 24, 39, .10);
 
-    --bg-glow-1: rgba(246, 164, 186, .16);
-    --bg-glow-2: rgba(150, 84, 170, .06);
-    --hero-glow: rgba(246, 164, 186, .22);
-    --grid-dot: rgba(27, 16, 32, .07);
+    --bg-glow-1: rgba(236, 72, 153, .08);
+    --bg-glow-2: rgba(190, 24, 93, .04);
+    --hero-glow: rgba(236, 72, 153, .14);
+    --grid-dot: rgba(17, 24, 39, .06);
+    --lilies-opacity: .4;
 
-    --accent-text: #c2185b;
+    --accent-border: rgba(190, 24, 93, .35);
+    --btn-bg: #be185d;
+    --btn-bg-hover: #9d174d;
+    --btn-ink: #ffffff;
+
+    --accent-text: #be185d;
 }
 
 /* =========================
@@ -173,7 +197,7 @@ h3,
     top: 0;
     z-index: 50;
 
-    background: rgba(18, 14, 22, 0.62);
+    background: rgba(17, 24, 39, 0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -181,8 +205,8 @@ h3,
 }
 
 :root[data-theme="light"] .site-header {
-    background: rgba(251, 249, 250, 0.78);
-    border-bottom: 1px solid rgba(27, 16, 32, 0.12);
+    background: rgba(248, 250, 252, 0.80);
+    border-bottom: 1px solid rgba(17, 24, 39, 0.12);
 }
 
 .nav {
@@ -194,9 +218,47 @@ h3,
 }
 
 .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
+    color: var(--text);
+}
+
+/* O lírio é uma máscara: o mesmo arquivo assume a cor de destaque de cada tema */
+.brand__mark {
+    flex: none;
+    width: 26px;
+    height: 52px;
+    background: var(--accent);
+    -webkit-mask: url("../img/brand/lily.png") center / contain no-repeat;
+    mask: url("../img/brand/lily.png") center / contain no-repeat;
+}
+
+:root[data-theme="light"] .brand__mark {
+    background: var(--btn-bg);
+}
+
+.brand__name {
+    display: block;
     font-weight: 700;
-    letter-spacing: 0.2px;
+    font-size: 24px;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+
+.brand__domain {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .28em;
+    color: var(--muted);
+}
+
+.brand__domain b {
+    color: var(--accent-text);
+    font-weight: 500;
 }
 
 .nav__right {
@@ -238,13 +300,13 @@ h3,
 }
 
 :root[data-theme="light"] .nav__menu a {
-    color: rgba(27, 16, 32, 0.65);
+    color: rgba(17, 24, 39, 0.65);
 }
 
 :root[data-theme="light"] .nav__menu a:hover,
 :root[data-theme="light"] .nav__menu a:focus-visible {
-    color: rgba(27, 16, 32, 0.92);
-    background: rgba(246, 164, 186, 0.16);
+    color: rgba(17, 24, 39, 0.92);
+    background: rgba(236, 72, 153, 0.16);
 }
 
 .theme-toggle {
@@ -265,13 +327,13 @@ h3,
 }
 
 :root[data-theme="light"] .theme-toggle {
-    color: rgba(27, 16, 32, 0.65);
+    color: rgba(17, 24, 39, 0.65);
 }
 
 :root[data-theme="light"] .theme-toggle:hover,
 :root[data-theme="light"] .theme-toggle:focus-visible {
-    color: rgba(27, 16, 32, 0.92);
-    background: rgba(246, 164, 186, 0.16);
+    color: rgba(17, 24, 39, 0.92);
+    background: rgba(236, 72, 153, 0.16);
 }
 /* =========================
    HERO (micro-animações só aqui)
@@ -294,18 +356,29 @@ h3,
     mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 25%, transparent 80%);
 }
 
-.hero::after {
+.hero {
     /* um único brilho suave atrás da foto */
+    background: radial-gradient(380px 300px at 78% 48%, var(--hero-glow), transparent 70%);
+}
+
+.hero::after {
+    /* lírios do guia de marca como elemento secundário */
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(380px 300px at 78% 48%, var(--hero-glow), transparent 70%);
+    background: url("../img/brand/lilies.webp") right bottom / auto 100% no-repeat;
+    opacity: var(--lilies-opacity);
 }
 
 @media (max-width: 900px) {
-    .hero::after {
+    .hero {
         background: radial-gradient(320px 260px at 50% 30%, var(--hero-glow), transparent 70%);
+    }
+
+    .hero::after {
+        background-size: auto 45%;
+        opacity: calc(var(--lilies-opacity) * .5);
     }
 }
 
@@ -386,15 +459,15 @@ h1 {
     object-fit: cover;
     border-radius: 50%;
     border: 2px solid var(--accent-border);
-    box-shadow: 0 12px 30px rgba(246, 164, 186, 0.35);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35);
     background: var(--panel);
     transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
 }
 
 .hero__photo img:hover {
     transform: translateY(-1px) scale(1.01);
-    border-color: rgba(246, 164, 186, .70);
-    box-shadow: 0 16px 40px rgba(246, 164, 186, .22);
+    border-color: rgba(236, 72, 153, .70);
+    box-shadow: 0 16px 40px rgba(236, 72, 153, .22);
 }
 
 /* entrance */
@@ -520,8 +593,8 @@ h3 {
 
 :root[data-theme="light"] .panel {
     background: var(--panel);
-    border-color: rgba(27, 16, 32, 0.10);
-    box-shadow: 0 1px 2px rgba(27, 16, 32, 0.04), 0 8px 24px rgba(27, 16, 32, 0.06);
+    border-color: rgba(17, 24, 39, 0.10);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
 }
 
 .tag {
@@ -532,7 +605,7 @@ h3 {
     white-space: nowrap;
 
     border: 1px solid var(--border);
-    background: rgba(246, 164, 186, 0.06);
+    background: rgba(236, 72, 153, 0.06);
     color: var(--muted);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -542,20 +615,20 @@ h3 {
 
 .tag:hover {
     border-color: var(--accent-border);
-    background: rgba(246, 164, 186, 0.12);
+    background: rgba(236, 72, 153, 0.12);
     transform: translateY(-1px);
 }
 
 :root[data-theme="light"] .tag {
     background: rgba(255, 255, 255, 0.72);
-    border-color: rgba(246, 164, 186, 0.28);
-    color: rgba(27, 16, 32, 0.70);
+    border-color: rgba(236, 72, 153, 0.28);
+    color: rgba(17, 24, 39, 0.70);
 }
 
 :root[data-theme="light"] .tag:hover {
-    background: rgba(246, 164, 186, 0.18);
-    border-color: rgba(246, 164, 186, 0.45);
-    color: rgba(27, 16, 32, 0.85);
+    background: rgba(236, 72, 153, 0.18);
+    border-color: rgba(236, 72, 153, 0.45);
+    color: rgba(17, 24, 39, 0.85);
 }
 
 /* =========================
@@ -707,12 +780,14 @@ h3 {
 }
 
 .btn--primary {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
+    background: var(--btn-bg);
+    border-color: transparent;
+    color: var(--btn-ink);
+    font-weight: 600;
 }
 
 .btn--primary:hover {
-    background: rgba(246, 164, 186, 0.28);
+    background: var(--btn-bg-hover);
 }
 
 .btn--ghost {
@@ -721,7 +796,7 @@ h3 {
 
 .btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(246, 164, 186, 0.25);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.25);
 }
 
 /* =========================
@@ -787,20 +862,26 @@ h3 {
         display: inline-flex;
     }
 
-    /* dropdown */
+    /* dropdown: abre abaixo do cabeçalho, sem empurrar a marca */
+    .nav {
+        position: relative;
+    }
+
     #menu.nav__menu {
-        grid-area: menu;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        z-index: 60;
         display: none;
-        width: 100%;
         flex-direction: column;
         gap: 0;
         margin: 0;
         padding: 10px;
         border: 1px solid var(--border);
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        background: var(--panel);
+        box-shadow: var(--shadow);
     }
 
     #menu.nav__menu.is-open {
@@ -1140,5 +1221,5 @@ h3 {
 }
 
 :root[data-theme="light"] .section--alt {
-    background: rgba(27, 16, 32, 0.015);
+    background: rgba(17, 24, 39, 0.015);
 }
